@@ -16,9 +16,13 @@ The dev window's upside is concentrated in the ~35 curves that complete (14.7x f
 - **Wide exits:** full exit on a 25% stop loss, a 50% trailing stop once up 50%, a creator sell, or real SOL passing 80 (completion is at 85). Stale positions (500+ slots, up under 20%) are closed so the 5 position slots keep turning over.
 - **Guardrails:** drawdown brake stops new entries below 7 SOL equity; tiny probe round trips keep the 20-coin / round-trip minimums covered.
 
-## Dev-window result (local backtest, kit sim port)
+## Dev-window result (official `grade-local`, `--driver process`)
 
-Net PnL **+7.32 SOL** on 10 SOL capital (mean +6.71 SOL over 5 failed-tx draws, worst +4.89, max drawdown 0.12, 189 round trips over 113 coins, 17 wins). Top 3 coins: +7.32 SOL combined; all other trips net +0.00 SOL — the edge is the runners, not one lucky coin, and the broad base breaks even.
+Net PnL **+6.77 SOL** on 10 SOL capital (local sim port: +7.32 SOL, mean +6.71 over 5 failed-tx draws, worst +4.89), max drawdown 0.12, 438 fills, 188 counted round trips over 112 coins, win rate 9.0%. 90% bootstrap interval −0.12 to +14.37 SOL. At 2x fees: +5.97 SOL. Guardrails pass (20+ coins, drawdown under 50%).
+
+## Stress test (honest out-of-sample check — `grade-local --stress 20`)
+
+**This is where the entry fails the gate.** On 20 rebuilt copies of the dev window: median **−0.61 SOL**, p10 −1.53, p90 +1.11, 14 of 20 copies lose money, dev score ranks 20th of 21. Top 3 coins are 71.6% of all gains; net without them is +0.01 SOL. The dev score leans on this window's particular coins and does not generalise — the same failure mode as the sibling sprint e67b209e. **Gate verdict: FAILED.** The entry is built and ready, but on a fresh 6h final window its expected net PnL is around −0.6 SOL, far below the live top-10 bar (+5.17 SOL for 6th place), so it should not be submitted on the gate's terms; the submit decision is the parent's.
 
 Live board at build time (158 finished entries): 1st +19.18, 5th +5.97, 6th +5.17, 10th +2.14 SOL. This entry's dev +7.32 SOL beats 8 of the live top 10.
 
